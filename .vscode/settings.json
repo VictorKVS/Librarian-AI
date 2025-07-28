@@ -4,6 +4,6 @@
 
   // Пути для автодополнения и импорта модулей
   "python.analysis.extraPaths": [
-    "${workspaceFolder}/Librarian_AI"
+    "${workspaceFolder}"
   ]
 }
