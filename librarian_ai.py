@@ -11,25 +11,62 @@ Librarian-AI 🧠 — Главная точка входа
 ├── .env                         # Конфигурация провайдеров
 ├── librarian_ai.py              # 🧠 Главный модуль запуска (этот файл)
 """
+"""
+📌 Librarian-AI Entrypoint — запуск FastAPI + Telegram-интерфейса
+🔹 Модуль уровня интерфейсов фабрики (05_interfaces/external/librarian_ai)
+🔹 Использует адаптер AdvancedApplication (core.advanced_architecture)
+
+🔧 Назначение:
+- Инициализация FastAPI-приложения и Telegram-бота
+- Регистрация маршрутов API (/files, /email, /summary, /documents)
+- Поддержка CORS для всех источников
+- Эндпоинты: / (root), /healthz (проверка статуса)
+
+📦 Зависимости:
+- core.config.settings
+- core.advanced_architecture.AdvancedApplication
+- api.[files|email|summary|documents]
+"""
+"""
+📌 Librarian-AI Entrypoint — FastAPI + CORS + Telegram (если требуется)
+🔹 Стартовая точка для API-интерфейса
+🔹 Интеграция с роутами: /files, /email, /summary, /documents
+🔹 Возможность подключения Telegram-бота через core.adapters.telegram_adapter
+
+🛠 Использует:
+- core.adapters.telegram_adapter (опционально)
+- api.[files|email|summary|documents]
+
+🔹 Стартовая точ# 📌 Точка входа Librarian-AI — запуск FastAPI и (опционально) Telegram-бота с поддержкой CORS
+ка для API-интерфейса
+🔹 Интеграция с роутами: /files, /email, /summary, /documents
+🔹 Возможность подключения Telegram-бота через core.adapters.telegram_adapter
+
+🛠 Использует:
+- core.adapters.telegram_adapter (опционально)
+- api.[files|email|summary|documents]
+"""
 
 import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-# Абсолютные импорты по архитектуре
+# 📥 Роуты API
 from api.files import router as file_router
 from api.email import router as email_router
-from api.routers.summary import router as summary_router
-from api.routers.docs import router as docs_router
-from core.config import settings
-from core.advanced_architecture import AdvancedApplication
+from api.summary import router as summary_router
+from api.documents import router as docs_router
 
-# Создание экземпляра приложения (FastAPI + Telegram через адаптер)
-app_instance = AdvancedApplication()
-app: FastAPI = app_instance.rest_adapter.app
-app.title = "Libra Document Processor"
+# 🤖 Опционально: Telegram-бот
+from core.adapters.telegram_adapter import start_telegram_bot
 
-# Middleware: разрешаем все источники (CORS)
+# 📦 Версия приложения (можно заменить на импорт из config)
+APP_VERSION = "0.1.0"
+
+# 🚀 Инициализация FastAPI
+app = FastAPI(title="Libra Document Processor")
+
+# 🌐 Разрешаем все источники (CORS)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -38,13 +75,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Роуты API
+# 🔗 Регистрация маршрутов
 app.include_router(file_router, prefix="/files", tags=["📁 Files"])
 app.include_router(email_router, prefix="/email", tags=["📨 Email"])
 app.include_router(summary_router, prefix="/summary", tags=["📄 Summaries"])
 app.include_router(docs_router, prefix="/documents", tags=["📚 Documents"])
 
-# Главная страница
+# 🏠 Главная страница
 @app.get("/")
 async def root():
     return {
@@ -56,11 +93,18 @@ async def root():
         "email_upload": "/email/upload/"
     }
 
-# Проверка статуса
+# ✅ Healthcheck
 @app.get("/healthz")
 def health_check():
-    return {"status": "ok", "service": "Libra", "version": settings.VERSION}
+    return {"status": "ok", "service": "Libra", "version": APP_VERSION}
 
-# Точка запуска
+# ▶️ Запуск: FastAPI + Telegram бот (если активен)
+async def main():
+    await start_telegram_bot()  # 🟡 Комментарий: можно отключить, если не нужен
+    import uvicorn
+    config = uvicorn.Config(app=app, host="0.0.0.0", port=8000, reload=False)
+    server = uvicorn.Server(config)
+    await server.serve()
+
 if __name__ == "__main__":
-    asyncio.run(app_instance.start())
+    asyncio.run(main())

@@ -1,9 +1,12 @@
 {
-  // Путь к интерпретатору Python
-  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
-
-  // Пути для автодополнения и импорта модулей
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",  // указывает на нужный интерпретатор
   "python.analysis.extraPaths": [
-    "${workspaceFolder}"
-  ]
+    "${workspaceFolder}",                            // ваш проект
+    "${workspaceFolder}/core",
+    "${workspaceFolder}/venv/Lib/site-packages"      // установленное pip-пакеты
+  ],
+  "python.analysis.autoSearchPaths": true,           // автоопределение путей
+  "python.analysis.useLibraryCodeForTypes": true,    // используем типы из библиотек
+  "python.analysis.diagnosticMode": "openFilesOnly", // анализируем только открытые файлы
+  "python.analysis.typeCheckingMode": "off"          // отключена строгая проверка типов
 }

@@ -93,6 +93,17 @@ services:
       - redis
       - postgres
       - qdrant
+  telegram:
+    build:
+      context: ./telegram
+    container_name: librarian_telegram_bot
+    command: python bot.py
+    volumes:
+      - ./telegram:/app
+    env_file:
+      - .env
+    depends_on:
+      - web
 
 volumes:
   pg_data:

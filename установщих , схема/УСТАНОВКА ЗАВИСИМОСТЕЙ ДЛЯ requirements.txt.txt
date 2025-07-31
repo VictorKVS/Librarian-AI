@@ -25,6 +25,22 @@ venv\Scripts\activate
 
 bash
 Копировать
-Редактировать
+Очистить кэш pip и временные файлы
+bash
+
+pip cache purge
 
 pip install -r requirements.txt
+
+pip install elasticsearch
+pip install elasticsearch==8.12.1
+pip install aiohttp requests
+pip install spacy geopy python-dateutil
+
+Следующий шаг — загрузка модели spaCy:
+Выполните:
+
+bash
+
+python -m spacy download en_core_web_sm
+

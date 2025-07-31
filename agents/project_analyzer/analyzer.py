@@ -1,4 +1,31 @@
-# agents/project_analyzer/analyzer.py
+# 📁 Файл: agents/project_analyzer/analyzer.py
+# 📌 Назначение: Основной модуль анализа изменений между версиями проекта с генерацией отчётов и рекомендаций от AI
+# 🔄 Используется в: runner.py, UI, API-интерфейсах, тестах
+#
+# 🧠 Внутри:
+#   - Распаковка и сравнение ZIP-архивов (prev vs current)
+#   - Diff-анализ файлов: добавленные, удалённые, изменённые
+#   - Генерация текстовой сводки структуры проекта
+#   - Обращение к LLM (DeepSeek, GigaChat, Ollama, HuggingFace, OpenRouter) с prompt-ом
+#   - Кэширование результатов (sqlite)
+#   - Генерация markdown-отчёта и сохранение его на диск
+#   - Асинхронный и синхронный запуск анализа
+#
+# 📥 Входные параметры:
+#   - config.py: пути, расширения, лимиты, ключи API
+#   - .zip-файлы в archive/: prev_version.zip и current_version.zip
+#
+# 📤 Выходные данные:
+#   - Markdown-отчёт (reports/project_analyzer/analysis_YYYYMMDD_HHMMSS.md)
+#   - Логи об ошибках и статусе анализа
+#
+# 🧪 Пример вызова:
+#     from project_analyzer.analyzer import analyze_and_report
+#     analyze_and_report()
+#
+# 📦 Требования:
+#     - requests, httpx, sqlite3, zipfile, tempfile, asyncio
+#     - доступ к соответствующему LLM API (или локальному Ollama)
 
 import os
 import sqlite3

@@ -1,6 +1,24 @@
-# agents/project_analyzer/config.py
-
-# agents/project_analyzer/config.py
+# 📁 Файл: agents/project_analyzer/config.py
+# 📌 Назначение: Конфигурация путей, ограничений и параметров AI для анализа проекта
+# 🔄 Используется в: analyzer.py, runner.py, CLI
+#
+# 🧠 Внутри:
+#   - ROOT_DIR: корень проекта
+#   - ARCHIVE_DIR, PREV_ZIP, CUR_ZIP: пути к архивам предыдущей и текущей версии
+#   - REPORTS_DIR: каталог для сохранения markdown-отчётов
+#   - FILE_EXTENSIONS: какие типы файлов анализировать
+#   - MAX_FILE_BYTES, MAX_CHUNK_CHARS: лимиты размера входных файлов
+#   - AI_PROVIDER: выбор LLM-провайдера (deepseek, gigachat, ollama, hf, openrouter)
+#   - Ключи и URL для API всех поддерживаемых LLM
+#
+# 📥 Входные параметры:
+#   - Переменные окружения (например, PA_ROOT_DIR, DEEPSEEK_API_KEY)
+#
+# 📤 Выходные данные:
+#   - Значения глобальных констант и путей для других компонентов анализатора
+#
+# 📦 Требования:
+#   - .env-файл или переменные среды для работы с внешними API
 
 import os
 
