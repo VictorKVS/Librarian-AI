@@ -1,0 +1,37 @@
+<!-- templates/file_detail.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>📄 Детали файла — {{ file_name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📄 Файл: {{ file_name }}</h1>
+
+    <section>
+      <h2>📂 Информация</h2>
+      <ul>
+        <li><strong>Имя файла:</strong> {{ file_name }}</li>
+        <li><strong>Размер:</strong> {{ file_size }} bytes</li>
+        <li><strong>Путь:</strong> {{ file_path }}</li>
+      </ul>
+    </section>
+
+    {% if file_preview %}
+    <section>
+      <h2>📃 Превью содержимого</h2>
+      <pre style="max-height: 300px; overflow-y: scroll;">{{ file_preview }}</pre>
+    </section>
+    {% endif %}
+
+    <section>
+      <h2>🧠 Аналитика (заглушка)</h2>
+      <p>Здесь может быть сводка, извлечённые сущности, категории и т.п.</p>
+    </section>
+
+    <a href="/dashboard">← Вернуться к дашборду</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# web/templates/upload.html
+
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Librarian-AI Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Панель мониторинга Librarian-AI</h1>
+
+    <section id="status">
+      <h2>⚙️ Статус</h2>
+      <pre id="status-output">Загрузка...</pre>
+    </section>
+
+    <section id="metrics">
+      <h2>📈 Метрики загрузок</h2>
+      <pre id="metrics-output">Загрузка...</pre>
+    </section>
+
+    <section id="summary">
+      <h2>🧠 Аналитика (summary)</h2>
+      <input type="text" id="file-name" placeholder="Имя файла (пример: example.pdf)">
+      <button onclick="fetchSummary()">Получить summary</button>
+      <pre id="summary-output">Ожидание ввода...</pre>
+    </section>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      const res = await fetch("/status");
+      const data = await res.json();
+      document.getElementById("status-output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function loadMetrics() {
+      const res = await fetch("/metrics/files");
+      const data = await res.json();
+      document.getElementById("metrics-output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function fetchSummary() {
+      const file = document.getElementById("file-name").value;
+      const res = await fetch(`/analytics/summary?file_name=${file}`);
+      const data = await res.json();
+      document.getElementById("summary-output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    loadStatus();
+    loadMetrics();
+  </script>
+</body>
+</html>
