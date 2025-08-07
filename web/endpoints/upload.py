@@ -29,8 +29,7 @@ from fastapi import (
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse, FileResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-
-from core.tools.archive_extractors import extract_archive
+from core.tools.archive_extractors import extract_archive, ExtractedArchiveInfo
 from core.tools.async_tasks import process_upload_async
 from core.tools.metrics import record_upload_metrics
 from auth.dependencies import verify_token
@@ -105,6 +104,32 @@ async def handle_file_upload(
             "extract_url": f"/files/extract/{file_path.name}"
         })
     return RedirectResponse(url=f"/files/{file_path.name}", status_code=303)
+
+@upload_router.post("/extract/{file_name}")
+async def handle_archive_extraction(
+    file_name: str,
+    token: HTTPAuthorizationCredentials = Depends(security)
+):
+    """Обработка распаковки архива"""
+    verify_token(token)
+    file_path = UPLOAD_DIR / file_name
+    try:
+        extract_info = await extract_archive(file_path, TEMP_EXTRACT_DIR)
+        return {
+            "status": "success",
+            "archive": extract_info.archive_name,
+            "extracted_files": extract_info.extracted_files,
+            "extract_dir": extract_info.extract_dir,
+            "expires_at": extract_info.expires_at.isoformat()
+        }
+    except HTTPException as he:
+        raise he
+    except Exception as e:
+        logger.error(f"Ошибка распаковки: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Ошибка при распаковке архива"
+        )
 
 @upload_router.post("/upload/progress")
 async def upload_with_progress(

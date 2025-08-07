@@ -1,4 +1,4 @@
-# core/tools/archive_extractors.py
+# ccore/tools/ archive_extractors.py
 """
 🛠️ Инструменты для распаковки архивов различных форматов.
 

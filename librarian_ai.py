@@ -46,7 +46,6 @@ Librarian-AI 🧠 — Главная точка входа
 - core.adapters.telegram_adapter (опционально)
 - api.[files|email|summary|documents]
 """
-
 import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -60,13 +59,13 @@ from api.documents import router as docs_router
 # 🤖 Опционально: Telegram-бот
 from core.adapters.telegram_adapter import start_telegram_bot
 
-# 📦 Версия приложения (можно заменить на импорт из config)
+# 📦 Версия приложения
 APP_VERSION = "0.1.0"
 
-# 🚀 Инициализация FastAPI
+# 🚀 Инициализация FastAPI-приложения
 app = FastAPI(title="Libra Document Processor")
 
-# 🌐 Разрешаем все источники (CORS)
+# 🌐 Настройка CORS (разрешаем все источники)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -75,7 +74,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 🔗 Регистрация маршрутов
+# 🔗 Регистрация API-маршрутов
 app.include_router(file_router, prefix="/files", tags=["📁 Files"])
 app.include_router(email_router, prefix="/email", tags=["📨 Email"])
 app.include_router(summary_router, prefix="/summary", tags=["📄 Summaries"])
@@ -93,14 +92,14 @@ async def root():
         "email_upload": "/email/upload/"
     }
 
-# ✅ Healthcheck
+# ✅ Проверка состояния сервиса
 @app.get("/healthz")
 def health_check():
     return {"status": "ok", "service": "Libra", "version": APP_VERSION}
 
-# ▶️ Запуск: FastAPI + Telegram бот (если активен)
+# ▶️ Асинхронный запуск: FastAPI + Telegram-бот (если активен)
 async def main():
-    await start_telegram_bot()  # 🟡 Комментарий: можно отключить, если не нужен
+    await start_telegram_bot()  # 🟡 Отключить, если бот не требуется
     import uvicorn
     config = uvicorn.Config(app=app, host="0.0.0.0", port=8000, reload=False)
     server = uvicorn.Server(config)

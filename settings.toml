@@ -1,0 +1,14 @@
+[default]
+version = "1.0.0"
+api_url = "http://localhost:8000"
+upload_dir = "uploads"
+telegram_bot_token = "@TOKEN@"
+
+[default.database]
+user = "librarian"
+password = "secretpass"
+db = "librarian_db"
+host = "localhost"
+
+[default.llm]
+provider = "gigachat"

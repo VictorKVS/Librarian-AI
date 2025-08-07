@@ -11,9 +11,10 @@ from aiogram.filters import Command
 from dotenv import load_dotenv
 import httpx
 
-load_dotenv()
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
+print(BOT_TOKEN)
 API_URL = os.getenv("API_URL", "http://web:8000")
 
 bot = Bot(token=BOT_TOKEN)
