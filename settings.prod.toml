@@ -1,0 +1,38 @@
+[default]
+DEBUG = false
+ENVIRONMENT = "production"
+VERSION = "1.0.0"
+
+# ✅ FastAPI
+API_TITLE = "Librarian-AI"
+API_HOST = "0.0.0.0"
+API_PORT = 8000
+
+# 🤖 Telegram Bot
+BOT_TOKEN = "${env(BOT_TOKEN)}"
+API_URL = "https://api.yourdomain.com"
+
+# 🧠 AI Provider
+AI_PROVIDER = "gigachat"
+
+# 🗃️ PostgreSQL
+POSTGRES_USER = "${env(POSTGRES_USER)}"
+POSTGRES_PASSWORD = "${env(POSTGRES_PASSWORD)}"
+POSTGRES_DB = "${env(POSTGRES_DB)}"
+DB_HOST = "${env(DB_HOST)}"
+DB_PORT = 5432
+
+# 🔁 Redis
+REDIS_HOST = "${env(REDIS_HOST)}"
+REDIS_PORT = 6379
+
+# 📤 Upload config
+UPLOAD_DIR = "uploads"
+MAX_FILE_SIZE_MB = 100
+EXTRACT_TTL_MINUTES = 120
+
+# 🦠 ClamAV
+MAX_SCAN_SIZE_MB = 100
+
+# 🌐 CORS (лучше ограничить продакшен-ориджины)
+CORS_ALLOW_ORIGINS = ["https://yourdomain.com"]
